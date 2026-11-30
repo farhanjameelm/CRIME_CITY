@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRIME CITY — Open World Crime Action</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="wanted-stars"></div>
+    <div id="stats">
+      <div class="bar"><span class="label">HP</span><div class="bar-fill hp" id="hp-bar"></div></div>
+      <div class="bar"><span class="label">ST</span><div class="bar-fill st" id="st-bar"></div></div>
+      <div class="bar"><span class="label">AR</span><div class="bar-fill ar" id="ar-bar"></div></div>
+    </div>
+    <div id="money">₹0</div>
+    <div id="weapon-name" class="hidden"></div>
+    <div id="toast" class="hidden"></div>
+    <div id="speedo" class="hidden"><span id="speed-val">0</span> km/h</div>
+    <div id="prompt" class="hidden"></div>
+    <div id="objective" class="hidden"></div>
+    <div id="crosshair" class="hidden">+</div>
+    <div id="minimap-wrap">
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div id="clock">12:00</div>
+    <button id="map-btn">MAP</button>
+    </div>
+    <div id="controls-hint">
+      WASD move · Mouse camera · LMB shoot · E enter/exit vehicle · F punch · 1/2/3/Q weapons · Space jump/handbrake · Shift sprint · C crouch · M map · Esc pause
+    </div>
+  </div>
+
+  <!-- Start screen -->
+  <div id="start-screen">
+    <h1>CRIME CITY</h1>
+    <p class="subtitle">An open-world crime action story</p>
+    <p class="tagline">"Every street has a story. Every story has a price."</p>
+    <button id="start-btn">CLICK TO PLAY</button>
+    <div class="controls-list">
+      <div><b>WASD</b> Move / Drive</div>
+      <div><b>Mouse</b> Camera</div>
+      <div><b>E</b> Enter / Exit vehicle</div>
+      <div><b>F</b> Punch / Attack</div>
+      <div><b>Space</b> Jump / Handbrake</div>
+      <div><b>Shift</b> Sprint</div>
+      <div><b>C</b> Crouch</div>
+      <div><b>H</b> Horn</div>
+    </div>
+  </div>
+
+  <!-- Pause menu -->
+  <div id="pause-menu" class="hidden">
+    <h2>PAUSED</h2>
+    <button id="resume-btn">RESUME</button>
+    <button id="restart-btn">RESTART</button>
+  </div>
+
+  <!-- Death screen -->
+  <div id="death-screen" class="hidden">
+    <h1>BUSTED</h1>
+    <p id="death-reason">The law caught up with you.</p>
+    <button id="respawn-btn">RESPAWN AT HOSPITAL</button>
+  </div>
+
+  <!-- Big map overlay -->
+  <div id="map-overlay" class="hidden">
+    <canvas id="bigmap" width="700" height="700"></canvas>
+    <p>Press M or Esc to close</p>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
